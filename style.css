@@ -182,6 +182,10 @@ main.wide { max-width: 1080px; }          /* this page uses more of the screen *
   .lb-next { right: 0; }
   .lb-caption { grid-column: 1; padding: 16px 4px 0; margin: 0; font-size: 13px; }
 
+  /* Home page on phones: menu in neon yellow over the photo, photo shows more of its left side */
+  .home nav a { color: #eaff00; }
+  .home .hero { object-position: 0% 50%; }   /* 0% = left edge of the photo */
+
   /* Easier reading on small screens */
   .about, .about h2, .about h3 { font-size: 14px; }
   .exhibition .details, .exhibition .text { font-size: 14px; }
