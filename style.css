@@ -1,0 +1,203 @@
+/* ---------- Colours & fonts (change here to restyle the whole site) ---------- */
+:root {
+  --text: #033f35;        /* dark green used for text */
+  --title: #6b2bd6;       /* purple site title */
+  --bg: #ffffff;
+  --muted: #5d7a74;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.6 Arial, Helvetica, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }   /* no underlines anywhere */
+
+/* ---------- Layout: menu on the left, content on the right ---------- */
+.site {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  padding: 36px 40px 80px;
+}
+
+/* Name pinned to the top-right corner; it stays put while the page scrolls */
+header .title {
+  position: fixed;
+  top: 32px;
+  right: 40px;
+  z-index: 10;
+  font: 22px Arial, Helvetica, sans-serif;   /* same font as the painting captions */
+  color: var(--title);
+  text-decoration: none;
+}
+
+/* Start the page content a little lower so the name doesn't cover it on load */
+main { margin-top: 64px; }
+
+nav a {
+  display: block;
+  font: 18px/1.35 Georgia, serif;
+  text-decoration: none;
+}
+/* Hover colours: Works & Exhibitions turn purple; links with class="hl" turn neon yellow.
+   The page you are on stays in its colour. */
+nav a:hover, nav a[aria-current="page"] { color: var(--title); }
+nav a.first { margin-bottom: 18px; }
+
+/* Neon lemon yellow on hover — add class="hl" to any link to use it */
+nav a.hl:hover, nav a.hl[aria-current="page"] { color: #eaff00; }
+
+main { max-width: 820px; min-width: 0; }
+
+/* ---------- Home: one full-screen image ---------- */
+.hero {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;               /* fills the screen edge to edge */
+  z-index: -1;
+}
+
+/* ---------- Works: two-column grid ---------- */
+/* Every painting is shown at the same height. The height is set so that a
+   landscape painting still fits its column; change --work-h to adjust. */
+.works-grid {
+  --col: calc((min(1080px, 100vw - 340px) - 24px) / 2);   /* width of one column */
+  --work-h: calc(var(--col) / 1.4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px 24px;                  /* space below each row / between columns */
+  align-items: start;
+}
+.work {
+  margin: 0 auto; cursor: pointer;
+  width: fit-content; max-width: 100%;   /* figure = width of its painting */
+}
+.work img {
+  display: block;
+  height: var(--work-h); width: auto; max-width: 100%;
+  object-fit: contain;
+}
+.work figcaption { margin-top: 8px; font-size: 11px; line-height: 1.5; text-align: right; }
+.work figcaption em { display: block; margin-bottom: 2px; }
+.work:hover figcaption em { color: var(--title); }
+
+/* ---------- Slideshow that opens when a work is clicked ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px 260px;
+  align-items: center;
+  padding: 40px 24px;
+}
+.lightbox[hidden] { display: none; }
+.lb-stage { height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.lb-stage img { max-width: 100%; max-height: calc(100vh - 80px); object-fit: contain; }
+.lightbox button {
+  border: 0; background: none; cursor: pointer;
+  color: var(--text); font: 40px/1 Arial, sans-serif; padding: 10px;
+}
+.lightbox button:hover { color: var(--title); }
+.lb-close { position: absolute; top: 18px; right: 24px; font-size: 34px !important; }
+.lb-caption { font-size: 12px; line-height: 1.6; padding-left: 20px; align-self: start; margin-top: 30px; }
+.lb-caption em { display: block; font: 16px Arial, sans-serif; font-style: normal; margin-bottom: 8px; }
+
+/* ---------- Exhibitions list: two wide columns ---------- */
+main.wide { max-width: 1080px; }          /* this page uses more of the screen */
+.exh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 14px;                          /* space below rows / between columns */
+}
+.exh-grid figure { margin: 0; }
+.exh-grid a { text-decoration: none; display: block; }
+.exh-grid img {
+  display: block; width: 100%;
+  aspect-ratio: 4 / 3; object-fit: cover;  /* every image the same shape */
+  background: #f4f4f4;
+  color: transparent;                       /* hides the label while a photo is missing */
+}
+.exh-grid figcaption {
+  margin-top: 12px; text-align: right;
+  font: 14px/1.4 Arial, Helvetica, sans-serif;
+}
+.exh-grid figcaption em { font-family: Georgia, serif; font-style: normal; }   /* exhibition title: same style as the menu */
+.exh-grid figcaption small { display: block; margin-top: 2px; font: inherit; color: var(--title); }   /* date, always purple */
+.exh-grid a:hover figcaption span { color: var(--title); }
+
+/* ---------- A single exhibition page ---------- */
+.exhibition { max-width: 820px; }
+.exhibition h1 { font: 20px/1.3 Georgia, serif; margin: 0 0 6px; }
+.exhibition h1 em { font-style: normal; }
+.exhibition .details { font-size: 12px; margin: 0 0 28px; }
+.exhibition .text { max-width: 520px; font-size: 12px; margin-bottom: 50px; }
+.exhibition figure { margin: 0 0 60px; }
+.exhibition figure img { display: block; max-width: 100%; max-height: 85vh; margin: 0 auto; }
+.exhibition figcaption { margin-top: 10px; font-size: 11px; text-align: center; }
+.back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 26px; }
+.back:hover { color: var(--title); }
+
+/* ---------- About ---------- */
+.about { max-width: 520px; font-size: 12px; }
+.about h2 { font-size: 12px; font-weight: normal; margin: 36px 0 10px; }
+.about h2:first-child { margin-top: 0; }
+.about h3 { font-size: 12px; font-weight: normal; margin: 18px 0 4px; }
+.about ul { list-style: none; padding: 0; margin: 0; }
+.about li { margin-bottom: 6px; }
+
+/* ---------- Phones & small screens ---------- */
+@media (max-width: 760px) {
+  .site { grid-template-columns: 1fr; gap: 24px; padding: 22px 18px 60px; }
+  header .title { top: 14px; right: 18px; font-size: 36px; line-height: 1; }   /* twice the menu size */
+  header { padding-top: 46px; }           /* menu sits below the name */
+  main { margin-top: 0; }
+  nav { display: flex; gap: 18px; }
+  nav a.first { margin-bottom: 0; }
+  .caption { text-align: left; }
+  /* Works on phones: still two columns, every painting the same height */
+  .works-grid {
+    --col: calc((100vw - 36px - 14px) / 2);
+    --work-h: calc(var(--col) / 1.15);
+    gap: 32px 14px;
+  }
+  .work figcaption { font-size: 11px; }
+  /* Slideshow on phones: painting uses the full width, arrows sit over its edges */
+  .lightbox {
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto;
+    align-content: center; padding: 60px 12px 24px;
+  }
+  .lb-stage { height: auto; }
+  .lb-stage img { max-height: calc(100vh - 230px); }
+  .lb-prev, .lb-next {
+    position: absolute; top: 45%; z-index: 2;
+    width: 44px; height: 56px; background: rgba(255,255,255,.7) !important;
+  }
+  .lb-prev { left: 0; }
+  .lb-next { right: 0; }
+  .lb-caption { grid-column: 1; padding: 16px 4px 0; margin: 0; font-size: 13px; }
+
+  /* Easier reading on small screens */
+  .about, .about h2, .about h3 { font-size: 14px; }
+  .exhibition .details, .exhibition .text { font-size: 14px; }
+  nav { flex-wrap: wrap; gap: 4px clamp(10px, 3.2vw, 18px); }
+  .exh-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+/* ---------- CV page: contact details in the top-right of the CV ---------- */
+.cv { position: relative; max-width: 820px; }
+.cv > p, .cv h2, .cv h3, .cv ul { max-width: 520px; }
+.cv > p { margin-top: 0; }
+.cv .contact {                   /* pinned under your name, same right edge; stays while scrolling */
+  position: fixed; top: 68px; right: 40px; z-index: 10;
+  margin: 0; text-align: right;
+}
+.cv .contact a.hl:hover { color: #eaff00; }
+@media (max-width: 760px) {
+  .cv .contact { position: static; text-align: right; margin-bottom: 18px; }
+}
