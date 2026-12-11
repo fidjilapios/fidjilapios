@@ -90,7 +90,7 @@ main { max-width: 820px; min-width: 0; }
 .work figcaption { margin-top: 8px; font-size: 11px; line-height: 1.5; text-align: right; }
 .work figcaption em { display: block; margin-bottom: 2px; }
 .work:hover figcaption em { color: var(--title); }
-.works-grid .work:nth-child(even) { justify-self: end; }   /* right column flush to the right edge */
+.works-grid .work { justify-self: end; }   /* in both columns, paintings and captions sit flush to the column's right edge */
 
 /* ---------- Slideshow that opens when a work is clicked ---------- */
 .lightbox {
