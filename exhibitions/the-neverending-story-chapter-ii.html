@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Neverending Story Chapter II — Fidji Lapios</title>
+  <title>The Never Ending Story, Chapter II — Fidji Lapios</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -20,31 +20,83 @@
   </header>
 
   <main class="exhibition">
-    <!-- This page lives in the "exhibitions" folder, so images in the main
-         images folder are written with ../ in front:  src="../images/photo.jpg"
-         To add a photo: copy a <figure> block. The caption line is optional;
-         delete the <figcaption> line if you don't want one. -->
     <a class="back" href="../exhibitions.html"><svg class="arrow" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M21 7H2M8 1L2 7l6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> Back</a>
 
-    <h1><em>The Neverending Story Chapter II</em></h1>
-    <p class="details">Duo presentation with Metamorphika Studio, London Art Fair.<br>January 2026</p>
+    <!-- Main photo, across both columns -->
+    <figure class="exh-photo exh-hero"><img src="../images/sm/ch2-hero.jpg" alt="Installation view, The Never Ending Story, Chapter II"></figure>
 
-    <div class="text">
-      <!-- Add text about the exhibition here, e.g. <p>First paragraph.</p> -->
+    <!-- Exhibition text, across both columns. Also shown beside the main photo in the slideshow. -->
+    <div class="exh-intro">
+      <h1><em>The Never Ending Story, Chapter II</em></h1>
+      <p class="details">With Metamorphika Studio, London Art Fair, London, UK.<br>January 2026</p>
+      <p>20 - 25 January 2026</p>
+      <p>Fidji Lapios - Freddie McAlpine-Riddel - Waterflower</p>
+      <p>The second chapter of The Never Ending Story, continuing Chapter I at Metamorphika Studio in October 2025. Borrowing its title from Michael Ende’s 1979 novel and the 1984 film, the presentation brought together painting, sculpture and sound to create worlds at once mythic, mechanical and magical, where the boundaries between the real and the imaginary dissolved.</p>
     </div>
 
-    <figure>
-      <img src="../images/chapter-2-1.jpg" alt="Installation view, The Neverending Story Chapter II, London Art Fair" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/chapter-2-2.jpg" alt="Installation view, The Neverending Story Chapter II, London Art Fair" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/chapter-2-3.jpg" alt="Installation view, The Neverending Story Chapter II, London Art Fair" loading="lazy">
-    </figure>
+    <!-- Smaller photos, two per row. To add one, copy a <figure> line. -->
+    <div class="exh-photos">
+      <figure class="exh-photo"><img src="../images/sm/ch2-1.jpg" alt="Installation view, The Never Ending Story, Chapter II" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/ch2-2.jpg" alt="Installation view, The Never Ending Story, Chapter II" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/ch2-3.jpg" alt="Installation view, The Never Ending Story, Chapter II" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/ch2-4.jpg" alt="Installation view, The Never Ending Story, Chapter II" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/ch2-5.jpg" alt="Installation view, The Never Ending Story, Chapter II" loading="lazy"></figure>
+    </div>
   </main>
 </div>
+
+<div class="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <div class="lb-stage"><img alt=""></div>
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+  <div class="lb-caption"></div>
+</div>
+
+<script>
+  /* Slideshow: click any photo (the big one too) to open it full screen.
+     The big photo shows the exhibition text beside it; the others show the title. */
+  (function () {
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.exh-photo'));
+    var box = document.querySelector('.lightbox');
+    var img = box.querySelector('.lb-stage img');
+    var cap = box.querySelector('.lb-caption');
+    var textHTML = document.querySelector('.exh-intro').innerHTML;
+    var titleHTML = document.querySelector('.exh-intro h1').outerHTML + document.querySelector('.exh-intro .details').outerHTML;
+    var current = 0;
+    function show(i) {
+      current = (i + shots.length) % shots.length;
+      var src = shots[current].querySelector('img');
+      img.src = src.src.replace('/images/sm/', '/images/');
+      img.alt = src.alt;
+      cap.innerHTML = shots[current].classList.contains('exh-hero') ? textHTML : titleHTML;
+      cap.scrollTop = 0;
+    }
+    function open(i) { show(i); box.hidden = false; document.body.style.overflow = 'hidden'; }
+    function close() { box.hidden = true; document.body.style.overflow = ''; }
+    shots.forEach(function (s, i) {
+      s.tabIndex = 0;
+      s.addEventListener('click', function () { open(i); });
+      s.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(i); });
+    });
+    box.querySelector('.lb-prev').onclick = function () { show(current - 1); };
+    box.querySelector('.lb-next').onclick = function () { show(current + 1); };
+    box.querySelector('.lb-close').onclick = close;
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    var startX = null;
+    box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; });
+    box.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  })();
+</script>
 </body>
 </html>

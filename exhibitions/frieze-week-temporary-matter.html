@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frieze Week Studio Presentation — Fidji Lapios</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="site">
+  <header>
+    <a class="title" href="../index.html">Fidji Lapios</a>
+    <nav>
+      <a href="../works.html">Works</a>
+      <a class="first" href="../exhibitions.html" aria-current="page">Exhibitions</a>
+      <a class="hl" href="../about.html">About</a>
+      <a class="hl" href="../cv.html">CV</a>
+      <a class="hl" href="https://www.instagram.com/fidji.lapios" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </header>
+
+  <main class="exhibition">
+    <a class="back" href="../exhibitions.html"><svg class="arrow" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M21 7H2M8 1L2 7l6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> Back</a>
+
+    <!-- Main photo, across both columns -->
+    <figure class="exh-photo exh-hero"><img src="../images/sm/tm-hero.jpg" alt="Installation view, Frieze Week Studio Presentation"></figure>
+
+    <!-- Exhibition text, across both columns. Also shown beside the main photo in the slideshow. -->
+    <div class="exh-intro">
+      <h1><em>Frieze Week Studio Presentation</em></h1>
+      <p class="details">Group presentation, Temporary Matter, Dalston, London, UK.<br>October 2026</p>
+      <p>15 - 19 October 2026, by appointment</p>
+      <p>Temporary Matter, Unit 32, 230 Dalston Lane, London E8 1LA</p>
+      <p>Temporary Matter presented a group presentation with Fidji Lapios, Kaja Stumpf, Katarina Lalic, Dean Khalil and Elise van den Brand for Frieze week.</p>
+    </div>
+
+    <!-- Smaller photos, two per row. To add one, copy a <figure> line. -->
+    <div class="exh-photos">
+      <figure class="exh-photo"><img src="../images/sm/tm-1.jpg" alt="Installation view, Frieze Week Studio Presentation" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/tm-2.jpg" alt="Installation view, Frieze Week Studio Presentation" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/tm-3.jpg" alt="Installation view, Frieze Week Studio Presentation" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/tm-4.jpg" alt="Installation view, Frieze Week Studio Presentation" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/tm-5.jpg" alt="Installation view, Frieze Week Studio Presentation" loading="lazy"></figure>
+    </div>
+  </main>
+</div>
+
+<div class="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <div class="lb-stage"><img alt=""></div>
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+  <div class="lb-caption"></div>
+</div>
+
+<script>
+  /* Slideshow: click any photo (the big one too) to open it full screen.
+     The big photo shows the exhibition text beside it; the others show the title. */
+  (function () {
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.exh-photo'));
+    var box = document.querySelector('.lightbox');
+    var img = box.querySelector('.lb-stage img');
+    var cap = box.querySelector('.lb-caption');
+    var textHTML = document.querySelector('.exh-intro').innerHTML;
+    var titleHTML = document.querySelector('.exh-intro h1').outerHTML + document.querySelector('.exh-intro .details').outerHTML;
+    var current = 0;
+    function show(i) {
+      current = (i + shots.length) % shots.length;
+      var src = shots[current].querySelector('img');
+      img.src = src.src.replace('/images/sm/', '/images/');
+      img.alt = src.alt;
+      cap.innerHTML = shots[current].classList.contains('exh-hero') ? textHTML : titleHTML;
+      cap.scrollTop = 0;
+    }
+    function open(i) { show(i); box.hidden = false; document.body.style.overflow = 'hidden'; }
+    function close() { box.hidden = true; document.body.style.overflow = ''; }
+    shots.forEach(function (s, i) {
+      s.tabIndex = 0;
+      s.addEventListener('click', function () { open(i); });
+      s.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(i); });
+    });
+    box.querySelector('.lb-prev').onclick = function () { show(current - 1); };
+    box.querySelector('.lb-next').onclick = function () { show(current + 1); };
+    box.querySelector('.lb-close').onclick = close;
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    var startX = null;
+    box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; });
+    box.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  })();
+</script>
+</body>
+</html>

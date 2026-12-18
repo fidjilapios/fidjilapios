@@ -20,43 +20,86 @@
   </header>
 
   <main class="exhibition">
-    <!-- This page lives in the "exhibitions" folder, so images in the main
-         images folder are written with ../ in front:  src="../images/photo.jpg"
-         To add a photo: copy a <figure> block. The caption line is optional;
-         delete the <figcaption> line if you don't want one. -->
     <a class="back" href="../exhibitions.html"><svg class="arrow" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M21 7H2M8 1L2 7l6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> Back</a>
 
-    <h1><em>See Through</em></h1>
-    <p class="details">Group Show, Safehouse, Peckham, UK.<br>June 2026</p>
+    <!-- Main photo, across both columns -->
+    <figure class="exh-photo exh-hero"><img src="../images/sm/safehouse-hero.jpg" alt="Installation view, See Through"></figure>
 
-    <div class="text">
-      <!-- Add text about the exhibition here, e.g. <p>First paragraph.</p> -->
+    <!-- Exhibition text, across both columns. Also shown beside the main photo in the slideshow. -->
+    <div class="exh-intro">
+      <h1><em>See Through</em></h1>
+      <p class="details">Group Show, Safehouse 1, Peckham, London, UK.<br>June 2026</p>
+      <p>26 - 28 June 2026</p>
+      <p>Safehouse 1, 139 Copeland Road, Peckham, London SE15 3SN</p>
+      <p>See Through opened at Safehouse 1 on Friday 26 June.</p>
+      <p>Collectively curated and featuring painters from the Turps Off-Site Programme, the exhibition brought together a group of artists working across a mixture of styles, interests and approaches to painting. Offering a snapshot of the group’s current practices, the show reflected the different concerns, influences and conversations shaping the work being made at the time.</p>
+      <p>The title See Through can be read in a few different ways: as a way of recognising something hidden, seeing something clearly, or sticking with something and seeing it through to the end. Across the exhibition, these ideas emerged in different forms, while the works highlighted both the variety of the group and the unexpected connections that could be found between them.</p>
+      <p>With painters: Jonathan Armour, Susanne Baumann, Kitty Beamish, Joanna Boyle, Hermione Carline, Olivia Crane, Helen Eger, Jay Harley, Sarah Hills, Mark Ho, Nimmi Hutnik, Laura Jacobs, Fidji Lapios, Julia Miranda, Angelique Nagovskaya, Alison P. O’Reilly, Nedret Pekcan, Nancy Pilkington, Sarah Praill, Caroline Price, Bradley Richards, Ellen Rose, Flora Scrymgeour, Kika Sroka-Miller, Carrie-Ann Stein, Henrietta Stuart, Sasha Suvorova, Lucia Tambini, John Woodman.</p>
     </div>
 
-    <figure>
-      <img src="../images/SAFEHOUSE-1.jpg" alt="Installation view, See Through, Safehouse, Peckham" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/SAFEHOUSE-2.jpg" alt="Installation view, See Through, Safehouse, Peckham" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/SAFEHOUSE-3.jpg" alt="Installation view, See Through, Safehouse, Peckham" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/SAFEHOUSE-6.jpg" alt="Installation view, See Through, Safehouse, Peckham" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/SAFEHOUSE-4.jpg" alt="Installation view, See Through, Safehouse, Peckham" loading="lazy">
-    </figure>
-
-    <figure>
-      <img src="../images/SAFEHOUSE-5.jpg" alt="Installation view, See Through, Safehouse, Peckham" loading="lazy">
-    </figure>
+    <!-- Smaller photos, two per row. To add one, copy a <figure> line. -->
+    <div class="exh-photos">
+      <figure class="exh-photo"><img src="../images/sm/safehouse-1.jpg" alt="Installation view, See Through" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/safehouse-2.jpg" alt="Installation view, See Through" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/safehouse-3.jpg" alt="Installation view, See Through" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/safehouse-4.jpg" alt="Installation view, See Through" loading="lazy"></figure>
+      <figure class="exh-photo"><img src="../images/sm/safehouse-5.jpg" alt="Installation view, See Through" loading="lazy"></figure>
+    </div>
   </main>
 </div>
+
+<div class="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <div class="lb-stage"><img alt=""></div>
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+  <div class="lb-caption"></div>
+</div>
+
+<script>
+  /* Slideshow: click any photo (the big one too) to open it full screen.
+     The big photo shows the exhibition text beside it; the others show the title. */
+  (function () {
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.exh-photo'));
+    var box = document.querySelector('.lightbox');
+    var img = box.querySelector('.lb-stage img');
+    var cap = box.querySelector('.lb-caption');
+    var textHTML = document.querySelector('.exh-intro').innerHTML;
+    var titleHTML = document.querySelector('.exh-intro h1').outerHTML + document.querySelector('.exh-intro .details').outerHTML;
+    var current = 0;
+    function show(i) {
+      current = (i + shots.length) % shots.length;
+      var src = shots[current].querySelector('img');
+      img.src = src.src.replace('/images/sm/', '/images/');
+      img.alt = src.alt;
+      cap.innerHTML = shots[current].classList.contains('exh-hero') ? textHTML : titleHTML;
+      cap.scrollTop = 0;
+    }
+    function open(i) { show(i); box.hidden = false; document.body.style.overflow = 'hidden'; }
+    function close() { box.hidden = true; document.body.style.overflow = ''; }
+    shots.forEach(function (s, i) {
+      s.tabIndex = 0;
+      s.addEventListener('click', function () { open(i); });
+      s.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(i); });
+    });
+    box.querySelector('.lb-prev').onclick = function () { show(current - 1); };
+    box.querySelector('.lb-next').onclick = function () { show(current + 1); };
+    box.querySelector('.lb-close').onclick = close;
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    var startX = null;
+    box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; });
+    box.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  })();
+</script>
 </body>
 </html>
